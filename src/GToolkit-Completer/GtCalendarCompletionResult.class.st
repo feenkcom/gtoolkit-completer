@@ -19,20 +19,18 @@ GtCalendarCompletionResult class >> forDate: aDate andInterval: anInterval [
 { #category : #private }
 GtCalendarCompletionResult >> actionForDate: aDate [
 	| insertionAction text |
-	text := aDate iso8601.
+	text := aDate asIso8601.
 	insertionAction := GtInsertTextCompletionAction
-		labeled: text
-		completion: text
-		position: interval first - 1
-		from: interval first - 1.
+			labeled: text
+			completion: text
+			position: interval first - 1
+			from: interval first - 1.
 	interval last > interval first
-		ifTrue:
-			[ ^ (GtCompositeCompletionAction labeled: text)
-				addAction:
-						(GtDeleteTextCompletionAction
-								labeled: text
-								from: interval first
-								to: interval last - 1);
+		ifTrue: [ ^ (GtCompositeCompletionAction labeled: text)
+				addAction: (GtDeleteTextCompletionAction
+						labeled: text
+						from: interval first
+						to: interval last - 1);
 				addAction: insertionAction ].
 	^ insertionAction
 ]
