@@ -5,6 +5,30 @@ Class {
 }
 
 { #category : #examples }
+GtCompletionStrategyExamples >> labelWithWordsFallsBackToSubsequence [
+	<gtExample>
+	<return: #BlText>
+	| aText aPlainSize |
+	aText := GtCompletionStrategy new labelFor: 'printString' withWords: 'pS'.
+	aPlainSize := (aText from: 2 to: 2) iterator attributes size.
+	self assert: aText asString equals: 'printString'.
+	self assert: (aText from: 1 to: 1) iterator attributes size > aPlainSize.
+	self assert: (aText from: 6 to: 6) iterator attributes size > aPlainSize.
+	^ aText
+]
+
+{ #category : #examples }
+GtCompletionStrategyExamples >> matchingIntervalsDefaultIsEmpty [
+	<gtExample>
+	<return: #GtCompletionStrategy>
+	| aStrategy |
+	aStrategy := GtCompletionStrategy new.
+	self
+		assert: (aStrategy matchingIntervalsIn: 'printString' matching: 'pS') isEmpty.
+	^ aStrategy
+]
+
+{ #category : #examples }
 GtCompletionStrategyExamples >> prefixAfterMultipleSeparators [
 	<gtExample>
 	<return: #String>
