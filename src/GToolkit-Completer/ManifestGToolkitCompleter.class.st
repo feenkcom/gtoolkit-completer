@@ -77,3 +77,8 @@ ManifestGToolkitCompleter class >> mustOnlyDependOn [
 		'System-Time'.
 		'Transcript-NonInteractive'}
 ]
+
+{ #category : #testing }
+ManifestGToolkitCompleter class >> shouldValidateBaseline [
+	^ true
+]
